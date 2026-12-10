@@ -103,3 +103,9 @@ The JSON-LD payload is serialised with `<` replaced by `\u003c` before going int
 Where: `components/marketing/content-parts.tsx` (table wrapper)
 
 Tables sit in a horizontally scrolling container so a wide table never widens the page on phones.
+
+### The privacy policy describes things set elsewhere
+
+Where: `app/(public)/privacy/page.tsx`, `lib/site.ts` (`PRIVACY_EMAIL`, `PRIVACY_UPDATED_ON`)
+
+The page must change, with its date, whenever one of these does: the data model, the session and sign-in code lifetimes in `lib/auth`, the book APIs, the email provider, and the log and backup retention set in the infra-setup repo. `PRIVACY_EMAIL` is not `CONTACT_EMAIL` because readledger.app only sends email and has no mailbox.

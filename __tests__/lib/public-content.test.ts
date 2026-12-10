@@ -83,7 +83,8 @@ describe("sitemap", () => {
   it("lists every public page exactly once", () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls).toHaveLength(4 + mangaSeries.length + guides.length);
+    expect(urls).toHaveLength(5 + mangaSeries.length + guides.length);
     expect(urls).toContain(`${SITE_URL}/books`);
+    expect(urls).toContain(`${SITE_URL}/privacy`);
   });
 });
