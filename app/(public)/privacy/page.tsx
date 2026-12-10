@@ -30,7 +30,7 @@ const retention = [
   ["Sign-in codes", "Valid for 10 minutes, deleted after about a day"],
   ["Sign-in sessions", "Until you sign out, or 60 days after your last visit"],
   ["Server logs", "About 30 days"],
-  ["Backups", "Up to 6 months, so deleted data can remain in a backup until then"],
+  ["Backups", "Up to 30 days, so deleted data can remain in a backup until then"],
   [
     "Visit statistics",
     "Kept while we run the website, to compare visits over time. They contain no name, email or IP address",
