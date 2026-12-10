@@ -5,6 +5,7 @@ import {
   sessionCookieOptions,
   validateSession,
 } from "@/lib/auth/session";
+import { ANALYTICS_ORIGIN } from "@/lib/analytics";
 import { logger } from "@/lib/logger";
 
 const securityHeaders: Record<string, string> = {
@@ -16,12 +17,12 @@ const securityHeaders: Record<string, string> = {
   "Content-Security-Policy": [
     "default-src 'self'",
     process.env.NODE_ENV === "production"
-      ? "script-src 'self' 'unsafe-inline'"
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      ? `script-src 'self' 'unsafe-inline' ${ANALYTICS_ORIGIN}`
+      : `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${ANALYTICS_ORIGIN}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self' ${ANALYTICS_ORIGIN}`,
     "frame-ancestors 'none'",
   ].join("; "),
 };
