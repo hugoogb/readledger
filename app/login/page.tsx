@@ -130,6 +130,12 @@ function EmailStep({ onSent }: { onSent: (email: string) => void }) {
           ReadLedger no longer uses passwords. Your collection is still here,
           just sign in with the code we email you.
         </p>
+        <p className="mt-3 text-center text-xs text-foreground-muted">
+          How we handle your data:{" "}
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+            privacy policy
+          </Link>
+        </p>
       </CardContent>
     </>
   );

@@ -21,6 +21,9 @@ export function SiteFooter() {
             <Link href="/guides" className={linkClass}>
               Guides
             </Link>
+            <Link href="/privacy" className={linkClass}>
+              Privacy
+            </Link>
             <a href={REPOSITORY_URL} rel="noopener" className={linkClass}>
               GitHub
             </a>
