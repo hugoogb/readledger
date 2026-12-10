@@ -58,9 +58,15 @@ Where: `proxy.ts` (`securityHeaders`)
 
 ### Analytics never sees a user's books
 
-Where: `lib/analytics.ts` (`hideBook`); `components/providers/analytics.tsx`
+Where: `lib/analytics.ts` (`cleanVisit`); `components/providers/analytics.tsx`
 
-Visits are counted by a self-hosted, cookieless Umami, on `readledger.app` only. A library page's path and title say which book a user has, so `hideBook` replaces both before anything is sent, and the path again in the next page's referrer. Query strings are left out because the library search is one. `hideBook` is put on `window` when the module loads, which is before the component adds the script.
+Visits are counted by a self-hosted, cookieless Umami, on `readledger.app` only. A library page's path and title say which book a user has, so `cleanVisit` replaces both before anything is sent, and the path again in the next page's referrer. Query strings are left out because the library search is one, and `/login` can carry it too: the proxy keeps the query when it redirects a signed-out user. `cleanVisit` adds back only the `utm_` tags, read from the address bar. The exclusion stays on in the tracker because without it every library filter would count as a page view. `cleanVisit` is put on `window` when the module loads, which is before the component adds the script.
+
+### Sign-ups are counted in the browser
+
+Where: `actions/auth.ts` (`verifyOtp`); `app/login/page.tsx` (`CodeStep`)
+
+Umami ties an event to the visit that led to it, so the `sign-up` event has to come from the same browser. `verifyOtp` therefore returns `isNewUser` and the login page sends the event and opens the dashboard, instead of the action redirecting. The event carries no user data.
 
 ### A failed session check does not log the user out
 

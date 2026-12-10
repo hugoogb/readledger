@@ -1,10 +1,12 @@
-import { hideBook } from "@/lib/analytics";
-import { describe, expect, it } from "vitest";
+import { cleanVisit } from "@/lib/analytics";
+import { afterEach, describe, expect, it } from "vitest";
 
-describe("hideBook", () => {
+describe("cleanVisit", () => {
+  afterEach(() => window.history.replaceState(null, "", "/"));
+
   it("removes the book from a library page's path and title", () => {
     expect(
-      hideBook("event", {
+      cleanVisit("event", {
         url: "https://readledger.app/dashboard/library/cm123",
         referrer: "https://readledger.app/dashboard/library",
         title: "Berserk | ReadLedger",
@@ -18,7 +20,7 @@ describe("hideBook", () => {
 
   it("removes it from the referrer of the next page", () => {
     expect(
-      hideBook("event", {
+      cleanVisit("event", {
         url: "https://readledger.app/dashboard/wishlist",
         referrer: "https://readledger.app/dashboard/library/cm123",
         title: "Wishlist | ReadLedger",
@@ -32,6 +34,13 @@ describe("hideBook", () => {
 
   it("leaves public pages alone", () => {
     const payload = { url: "https://readledger.app/manga/berserk", referrer: "", title: "Berserk" };
-    expect(hideBook("event", payload)).toEqual(payload);
+    expect(cleanVisit("event", payload)).toEqual(payload);
+  });
+
+  it("keeps campaign tags and drops the rest of the query", () => {
+    window.history.replaceState(null, "", "/login?q=berserk&utm_source=x&utm_campaign=book-spend");
+    expect(cleanVisit("event", { url: "https://readledger.app/login" }).url).toBe(
+      "https://readledger.app/login?utm_source=x&utm_campaign=book-spend",
+    );
   });
 });

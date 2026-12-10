@@ -3,8 +3,10 @@
 import { sendOtp, verifyOtp } from "@/actions/auth";
 import { ArrowLeft, ArrowRight, KeyRound, Mail } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { trackSignUp } from "@/lib/analytics";
 import { Logo } from "@/components/ui/logo";
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -152,14 +154,20 @@ function CodeStep({
   onResent: () => void;
   onChangeEmail: () => void;
 }) {
+  const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [code, setCode] = useState("");
   const [isResending, startResend] = useTransition();
   const [state, formAction, isPending] = useActionState(
     async (_: { error?: string } | null, formData: FormData) => {
       const result = await verifyOtp(formData);
-      setCode("");
-      return result ?? null;
+      if (result.error) {
+        setCode("");
+        return { error: result.error };
+      }
+      if (result.isNewUser) trackSignUp();
+      startTransition(() => router.push("/dashboard"));
+      return null;
     },
     null,
   );

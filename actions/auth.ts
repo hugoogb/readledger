@@ -57,7 +57,11 @@ export async function sendOtp(formData: FormData): Promise<SendOtpResult> {
   return { email };
 }
 
-export async function verifyOtp(formData: FormData): Promise<{ error: string } | void> {
+export type VerifyOtpResult =
+  | { isNewUser: boolean; error?: never }
+  | { error: string; isNewUser?: never };
+
+export async function verifyOtp(formData: FormData): Promise<VerifyOtpResult> {
   const email = emailSchema.safeParse(formData.get("email"));
   if (!email.success) {
     return { error: "Something went wrong. Please request a new code." };
@@ -80,6 +84,10 @@ export async function verifyOtp(formData: FormData): Promise<{ error: string } |
     return { error: "That code is invalid or has expired." };
   }
 
+  const existing = await prisma.user.findUnique({
+    where: { email: email.data },
+    select: { id: true },
+  });
   const user = await prisma.user.upsert({
     where: { email: email.data },
     update: {},
@@ -93,7 +101,7 @@ export async function verifyOtp(formData: FormData): Promise<{ error: string } |
   (await cookies()).set(SESSION_COOKIE, token, sessionCookieOptions(expiresAt));
 
   revalidatePath("/", "layout");
-  redirect("/dashboard");
+  return { isNewUser: existing === null };
 }
 
 export async function signOut() {
