@@ -54,7 +54,13 @@ The code comes first in the subject line so it can be read from a phone notifica
 
 Where: `proxy.ts` (`securityHeaders`)
 
-`camera=(self)` is allowed for the add modal's barcode scanner and stays blocked for embeds. The CSP allows `unsafe-eval` only outside production, because Next.js needs it for React Refresh in development. `img-src` is same-origin because covers are served through `/_next/image`, so a new cover host needs an `images.remotePatterns` entry rather than a CSP change.
+`camera=(self)` is allowed for the add modal's barcode scanner and stays blocked for embeds. The CSP allows `unsafe-eval` only outside production, because Next.js needs it for React Refresh in development. `img-src` is same-origin because covers are served through `/_next/image`, so a new cover host needs an `images.remotePatterns` entry rather than a CSP change. `script-src` and `connect-src` also allow the self-hosted Umami.
+
+### Analytics never sees a user's books
+
+Where: `lib/analytics.ts` (`hideBook`); `components/providers/analytics.tsx`
+
+Visits are counted by a self-hosted, cookieless Umami, on `readledger.app` only. A library page's path and title say which book a user has, so `hideBook` replaces both before anything is sent, and the path again in the next page's referrer. Query strings are left out because the library search is one. `hideBook` is put on `window` when the module loads, which is before the component adds the script.
 
 ### A failed session check does not log the user out
 
