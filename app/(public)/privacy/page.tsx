@@ -97,10 +97,12 @@ export default function PrivacyPage() {
             <h3>Visit statistics</h3>
             <p>
               We count visits with Umami, which we run on our own server in Germany. It sets no cookies. For
-              each visit it stores the page, the page or site you came from, your browser, operating
-              system, device type, screen size, language and country. Your IP address is used to work out
-              the country and to tell visits apart, and is not stored there. The statistics aren’t linked
-              to your account, and leave out which book you open and what you search for in your library.
+              each visit it stores the page, the page or site you came from, any campaign tag in the link
+              you followed, your browser, operating system, device type, screen size, language and country.
+              Your IP address is used to work out the country and to tell visits apart, and is not stored
+              there. We also count when an account is created, without saying whose. The statistics aren’t
+              linked to your account, and leave out which book you open and what you search for in your
+              library.
             </p>
             <p>Legal basis: legitimate interest in understanding how ReadLedger is used.</p>
 

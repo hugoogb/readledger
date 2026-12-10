@@ -1,9 +1,9 @@
 "use client";
 
-import { ANALYTICS_ORIGIN, hideBook } from "@/lib/analytics";
+import { ANALYTICS_ORIGIN, cleanVisit } from "@/lib/analytics";
 import Script from "next/script";
 
-if (typeof window !== "undefined") Object.assign(window, { hideBook });
+if (typeof window !== "undefined") Object.assign(window, { cleanVisit });
 
 export function Analytics() {
   return (
@@ -12,7 +12,7 @@ export function Analytics() {
       data-website-id="9a8411ad-b1eb-4127-adca-bf851533089b"
       data-domains="readledger.app"
       data-exclude-search="true"
-      data-before-send="hideBook"
+      data-before-send="cleanVisit"
     />
   );
 }

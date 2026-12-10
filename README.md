@@ -1,6 +1,6 @@
 # 📚 ReadLedger
 
-**ReadLedger** is a manga collection tracker designed for collectors who want more than just a list of volumes.
+**ReadLedger** is a book collection tracker for everything on your shelves: novels, manga, comics, light novels and non-fiction.
 
 It helps you understand your collection through **reading progress, spending analysis, and savings insights**.
 
@@ -17,17 +17,18 @@ While building my **One Piece** collection, I wanted to answer questions like:
 - How much money have I spent in total?
 - How much have I saved buying second-hand?
 
-Existing tools didn't fully address this workflow, so ReadLedger was built as a focused solution for manga collectors.
+Existing tools didn't fully address this workflow, so I built ReadLedger. It started as a manga tracker and now covers every kind of book.
 
 ---
 
 ## 🚀 Features
 
-- 📚 **Collection management** — Track owned volumes, reading progress, and condition
-- 🔍 **MangaDex integration** — Search and import series metadata and cover art
-- 💰 **Spending analytics** — Monitor total spending, savings, and average price per volume
+- 📚 **Collection management** — Track the books and volumes you own, reading progress, and condition
+- 🔍 **Book lookup** — Scan or type an ISBN (Open Library, with Google Books as a fallback)
+- 🗂️ **Series import** — Add a whole manga series with its volumes and cover art from MangaDex
+- 💰 **Spending analytics** — Monitor total spending, savings, and average price
 - 📊 **Statistics dashboard** — Visual breakdowns by publisher, store, status, and condition
-- 📋 **Wishlist** — Track volumes you want to buy with estimated cost
+- 📋 **Wishlist** — Track books you want to buy with estimated cost
 - ⚡ **Bulk operations** — Mark multiple volumes as owned or read at once
 - 📥 **CSV import/export** — Back up or migrate your collection data
 - 🎨 **Dark/light theme** — System-aware with manual toggle
@@ -54,7 +55,7 @@ app/                    # Next.js App Router pages and layouts
 actions/                # Server actions (thin wrappers: auth → validate → service → revalidate)
 services/               # Business logic layer (testable, framework-agnostic)
 components/             # React components (UI primitives, forms, charts, modals)
-lib/                    # Shared utilities (auth, cache, errors, logger, validations, manga API)
+lib/                    # Shared utilities (auth, cache, errors, logger, validations, book APIs)
 hooks/                  # Custom React hooks
 utils/                  # Pure utility functions (currency, date formatting)
 __tests__/              # Vitest test suite
@@ -64,7 +65,7 @@ Key design decisions:
 - **Service layer** separates business logic from Next.js concerns (auth, caching, revalidation)
 - **Custom error classes** (`NotFoundError`, `UnauthorizedError`, `ValidationError`) for consistent error handling
 - **Structured JSON logging** via `lib/logger.ts`
-- **In-memory TTL cache** for MangaDex API responses
+- **In-memory TTL cache** for book API responses
 - **Security headers** (CSP, HSTS, X-Frame-Options) applied via `proxy.ts` middleware
 - **Rate limiting** on mutation actions (30 requests/min per user)
 
@@ -132,7 +133,6 @@ pnpm test:run      # Single run
 ReadLedger is designed to evolve into:
 
 - A richer analytics platform for collectors
-- Support for multiple series & formats
 - Advanced statistics & visualizations
 - Improved UX & performance
 
