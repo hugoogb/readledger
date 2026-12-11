@@ -182,6 +182,25 @@ select option {
   padding: 8px;
 }
 
+@layer base {
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="file"],
+    [type="color"],
+    [type="hidden"],
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="image"]
+  ),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
 /* Hide number input spin buttons */
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
