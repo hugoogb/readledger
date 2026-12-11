@@ -157,3 +157,9 @@ Where: `components/ui/logo.tsx` (`LogoMark`), `app/icon.svg`
 Where: `app/global-error.tsx`
 
 The recovery link is a plain `<a>`, not `<Link>`, because `global-error` replaces the crashed root layout and only a full page load rebuilds the app; the `@next/next/no-html-link-for-pages` suppression is intentional.
+
+### Form controls never render below 16px
+
+Where: `app/globals.css` (base `input`/`textarea`/`select` rule), `eslint-rules/no-small-input-text.cjs` (`local/no-small-input-text`)
+
+iOS Safari zooms the page when a focused control's text is under 16px, and does so on landscape phones and iPads too, so no breakpoint may shrink it (the old `text-base sm:text-sm` included). The base rule floors controls that inherit their size at `max(16px, 1em)`; utility classes beat the base layer, so the lint rule rejects `text-xs`/`text-sm` and arbitrary sizes under 16px on any `input`, `textarea`, `select` or `*Input`/`*Textarea`/`Select` component, under any variant, and inline `style` font sizes (`fontSize`, `font`) under 16px. `placeholder:` and `file:` are exempt.

@@ -146,7 +146,7 @@ export function VolumeMatchCard({ isbn, onStartNewSeries, onDone }: VolumeMatchC
       {match.kind === "existing" && picking && (
         <select
           aria-label="Series"
-          className="min-h-11 w-full rounded-md border border-border bg-background px-3 text-sm"
+          className="min-h-11 w-full rounded-md border border-border bg-background px-3 text-base"
           value={series?.id ?? ""}
           disabled={!options}
           onChange={(e) => {
