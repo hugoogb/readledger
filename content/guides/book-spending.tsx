@@ -3,7 +3,6 @@ import { DataTable } from "@/components/marketing/content-parts";
 
 export const bookSpendingMeta = {
   slug: "how-much-do-you-spend-on-books",
-  kind: "Guide",
   title: "How Much Do You Spend on Books? How to Find Out",
   heading: "How much do you spend on books? How to find out and keep track",
   description:

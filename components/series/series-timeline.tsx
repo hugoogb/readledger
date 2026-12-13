@@ -15,7 +15,7 @@ export function SeriesTimeline({ volumes }: SeriesTimelineProps) {
     { label: "Last read", value: t.lastRead && formatShortDate(t.lastRead) },
     { label: "Pace", value: t.pacePerWeek !== null ? `${t.pacePerWeek} vol/week` : null },
     {
-      label: "Buy → read",
+      label: "Buy to read",
       value:
         t.averageBuyToRead !== null
           ? `${plural(t.averageBuyToRead, "day")} avg`

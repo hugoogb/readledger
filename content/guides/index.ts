@@ -10,7 +10,6 @@ import { SpreadsheetVsAppGuide, spreadsheetVsAppMeta } from "./spreadsheet-vs-ap
 
 export type Guide = {
   slug: string;
-  kind: string;
   audience: "books" | "manga";
   title: string;
   heading: string;

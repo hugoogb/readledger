@@ -150,7 +150,7 @@ export function EditSeriesModal({ series, publishers = [], variant = "icon" }: E
                   Cancel
                 </Button>
                 <Button type="submit" loading={isSubmitting} className="flex-1">
-                  Save Changes
+                  Save changes
                 </Button>
               </div>
             </form>

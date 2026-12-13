@@ -2,7 +2,6 @@ import Link from "next/link";
 
 export const howToTrackMeta = {
   slug: "how-to-track-your-manga-collection",
-  kind: "Guide",
   title: "How to Track Your Manga Collection",
   heading: "How to track your manga collection without losing count",
   description:

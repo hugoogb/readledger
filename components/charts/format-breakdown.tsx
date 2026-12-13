@@ -36,7 +36,7 @@ export function FormatBreakdown({ data }: FormatBreakdownProps) {
   return (
     <ResponsiveContainer width="100%" height={Math.max(160, data.length * 48)}>
       <BarChart data={data} layout="vertical">
-        <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" />
+        <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" horizontal={false} />
         <XAxis
           type="number"
           tick={AXIS_TICK}

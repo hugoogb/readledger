@@ -83,25 +83,25 @@ export function BulkSetReadModal({ volumes }: BulkSetReadModalProps) {
         className="gap-2 hover:border-success/50 hover:bg-success/5 hover:text-success"
       >
         <BookMarked className="w-4 h-4" />
-        Bulk Set Read
+        Bulk set read
       </Button>
 
       <Modal
         isOpen={isOpen}
         onClose={() => handleOpenChange(false)}
-        title="Bulk Set as Read"
+        title="Bulk set as read"
         maxWidth="lg"
       >
         <form onSubmit={handleSubmit} className="space-y-5">
           <VolumePicker
-            label="Select Volumes to Mark as Read"
+            label="Select volumes to mark as read"
             volumes={unreadVolumes}
             isSelected={has}
             selectedCount={selectedCount}
             onToggle={toggle}
             onSelectAll={() => selectAll(unreadVolumes.map((v) => v.id))}
             onClear={clear}
-            emptyText="All owned volumes are already read!"
+            emptyText="All owned volumes are already read."
             tone="success"
             maxHeight="max-h-48"
           />
@@ -110,7 +110,7 @@ export function BulkSetReadModal({ volumes }: BulkSetReadModalProps) {
             <div>
               <div className="mb-3">
                 <Label className="mb-0">
-                  Quick Select: Read up to volume...
+                  Read up to volume
                 </Label>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -130,7 +130,7 @@ export function BulkSetReadModal({ volumes }: BulkSetReadModalProps) {
           )}
 
           <FormField
-            label="Read On"
+            label="Read on"
             htmlFor="bulkReadDate"
           >
             <Input
@@ -141,8 +141,7 @@ export function BulkSetReadModal({ volumes }: BulkSetReadModalProps) {
               icon={<Calendar className="w-4 h-4" />}
             />
             <p className="text-xs text-foreground-muted mt-1">
-              Backdate this if you read them earlier — it keeps your reading
-              history accurate.
+              Set an earlier date if you read them before today.
             </p>
           </FormField>
 

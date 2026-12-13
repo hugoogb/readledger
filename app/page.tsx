@@ -1,9 +1,8 @@
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/marketing/content-parts";
 import { SiteFooter } from "@/components/marketing/site-footer";
-import { FormatStrip } from "@/components/marketing/format-strip";
 import { LandingShelf } from "@/components/marketing/landing-shelf";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { buttonVariants } from "@/components/ui/button";
@@ -60,11 +59,11 @@ const features = [
   },
   {
     title: "Reading progress",
-    body: "Mark books as read, set a yearly reading goal, and keep an eye on the unread pile. Always know where you left off.",
+    body: "Mark books as read, set a yearly reading goal, and keep an eye on the unread pile.",
   },
   {
     title: "Spending insights",
-    body: "Log what you pay as you go and see totals, averages, and trends, so your hobby never surprises your wallet.",
+    body: "Log what you pay as you go and see totals, averages, and trends.",
   },
   {
     title: "Second-hand savings",
@@ -72,7 +71,7 @@ const features = [
   },
   {
     title: "CSV and JSON import",
-    body: "Bring your collection over from a spreadsheet and export it whenever you like. Your data stays yours.",
+    body: "Bring your collection over from a spreadsheet and export it whenever you like.",
   },
 ];
 
@@ -131,23 +130,6 @@ const popularChecklists = [
   "vinland-saga",
 ].flatMap((slug) => getMangaSeries(slug) ?? []);
 
-const steps = [
-  {
-    title: "Add your books",
-    body: "Search by title or ISBN and add books and series in seconds, covers and details included.",
-  },
-  {
-    title: "Track every copy",
-    body: "Mark books owned or read, log prices, and note condition as your shelves grow.",
-  },
-  {
-    title: "Get insights",
-    body: "Watch spending trends, reading progress, and collection stats come together at a glance.",
-  },
-];
-
-const ROMAN = ["i.", "ii.", "iii.", "iv.", "v.", "vi."];
-
 const sectionHeading = "font-serif text-[2rem] font-medium leading-tight tracking-[-0.01em] sm:text-[2.5rem]";
 const listLink =
   "flex min-h-12 items-center justify-between gap-3 border-b border-border py-3 text-[0.95rem] transition-colors hover:text-accent";
@@ -163,8 +145,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1200px]">
           <section className="grid items-center gap-12 pt-10 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20">
             <div>
-              <FormatStrip />
-              <h1 className="mt-4 font-serif text-[2.6rem] font-medium leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-[4.25rem]">
+              <h1 className="font-serif text-[2.6rem] font-medium leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-[4.25rem]">
                 A ledger for <em className="text-accent">every book</em> on your shelf.
               </h1>
               <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-foreground-muted">
@@ -175,7 +156,6 @@ export default function Home() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
                 <Link href="/login" className={buttonVariants({ size: "lg" })}>
                   Start your ledger
-                  <ArrowRight />
                 </Link>
                 <Link
                   href="/login"
@@ -184,9 +164,6 @@ export default function Home() {
                   I already have an account
                 </Link>
               </div>
-              <p className="mt-6 text-sm text-foreground-muted">
-                Free to use · Works on your phone, no install · Your data stays yours
-              </p>
             </div>
 
             <div className="mx-auto w-full max-w-[30rem] lg:max-w-none">
@@ -202,29 +179,10 @@ export default function Home() {
 
           <section className="mt-24 sm:mt-32">
             <h2 className={sectionHeading}>A book tracker for your whole shelf</h2>
-            <p className="mt-3 max-w-[36rem] text-foreground-muted">
-              What you own, what you&apos;ve read, and what you&apos;ve spent, always in sync.
-            </p>
             <ol className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-              {features.map(({ title, body }, i) => (
-                <li key={title} className="grid grid-cols-[2.25rem_1fr] border-t border-border py-5 lg:block lg:border-t-2 lg:border-foreground lg:pt-4">
-                  <span className="font-serif text-lg italic text-gilt">{ROMAN[i]}</span>
-                  <div>
-                    <h3 className="font-medium lg:mt-1">{title}</h3>
-                    <p className="mt-1 text-[0.95rem] leading-relaxed text-foreground-muted">{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section className="mt-24 sm:mt-32">
-            <h2 className={sectionHeading}>Up and running in minutes</h2>
-            <ol className="mt-10 grid gap-x-10 sm:grid-cols-3">
-              {steps.map(({ title, body }, i) => (
-                <li key={title} className="border-t border-border py-5">
-                  <span className="figure text-3xl text-accent">{i + 1}</span>
-                  <h3 className="mt-2 font-medium">{title}</h3>
+              {features.map(({ title, body }) => (
+                <li key={title} className="border-t border-border py-5 lg:border-t-2 lg:border-foreground lg:pt-4">
+                  <h3 className="font-medium">{title}</h3>
                   <p className="mt-1 text-[0.95rem] leading-relaxed text-foreground-muted">{body}</p>
                 </li>
               ))}
@@ -258,9 +216,6 @@ export default function Home() {
               </div>
               <div>
                 <h3 className="font-serif text-xl font-medium">Manga guides</h3>
-                <p className="mt-1 text-[0.95rem] text-foreground-muted">
-                  Practical advice on tracking, budgeting, and buying used.
-                </p>
                 <ul className="mt-4 border-t border-border">
                   {mangaGuides.map((guide) => (
                     <li key={guide.slug}>
@@ -294,9 +249,6 @@ export default function Home() {
 
           <section className="mt-24 max-w-[48rem] sm:mt-32">
             <h2 className="font-serif text-2xl font-medium">Guides for book collectors</h2>
-            <p className="mt-2 text-foreground-muted">
-              Practical advice on cataloging your shelves and keeping track of what they cost.
-            </p>
             <ul className="mt-4 border-t border-border">
               {bookGuides.map((guide) => (
                 <li key={guide.slug}>
@@ -318,15 +270,9 @@ export default function Home() {
 
           <section className="mt-24 border-t-2 border-foreground pt-10 sm:mt-32">
             <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
-              <div>
-                <h2 className={sectionHeading}>Start tracking your collection today</h2>
-                <p className="mt-3 max-w-[36rem] text-lg text-foreground-muted">
-                  Free to start, no clutter. Bring order to your shelves in a few taps.
-                </p>
-              </div>
+              <h2 className={sectionHeading}>Start tracking your collection today</h2>
               <Link href="/login" className={buttonVariants({ size: "lg" })}>
                 Create your free account
-                <ArrowRight />
               </Link>
             </div>
           </section>

@@ -265,7 +265,7 @@ export function VolumeDetailsModal({
 
         <div className="space-y-4">
           <FormField
-            label="Cover Image URL"
+            label="Cover image URL"
             htmlFor="coverImage"
             error={errors.coverImage?.message}
           >
@@ -281,7 +281,7 @@ export function VolumeDetailsModal({
 
           <FormSection columns={2}>
             <FormField
-              label="Price Paid"
+              label="Price paid"
               htmlFor="pricePaid"
               error={errors.pricePaid?.message}
               required
@@ -332,7 +332,7 @@ export function VolumeDetailsModal({
               </Select>
             </FormField>
             <FormField
-              label="Purchase Date"
+              label="Purchase date"
               htmlFor="purchaseDate"
               error={errors.purchaseDate?.message}
               required
@@ -354,11 +354,10 @@ export function VolumeDetailsModal({
               checked={isReadChecked}
               onChange={handleReadChange}
               label="Read"
-              description="Track when you read this volume"
               variant="success"
             />
             {isReadChecked && (
-              <FormField label="Read On" htmlFor="readDate">
+              <FormField label="Read on" htmlFor="readDate">
                 <Input
                   id="readDate"
                   type="date"
@@ -380,7 +379,6 @@ export function VolumeDetailsModal({
               id="notes"
               {...register("notes")}
               rows={2}
-              placeholder="Any notes about this copy..."
               icon={<StickyNote className="w-4 h-4" />}
               error={!!errors.notes}
             />
@@ -417,7 +415,7 @@ export function VolumeDetailsModal({
             className="flex-1 gap-2"
           >
             {!isSubmitting && (volume.owned ? <Check className="w-4 h-4" /> : <Package className="w-4 h-4" />)}
-            {volume.owned ? "Save Changes" : "Add to Collection"}
+            {volume.owned ? "Save changes" : "Add to collection"}
           </Button>
         </div>
       </form>

@@ -1,8 +1,6 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs, JsonLd, SignUpCta } from "@/components/marketing/content-parts";
-import { FormatStrip } from "@/components/marketing/format-strip";
 import { guidesFor } from "@/content/guides";
 import { contentMetadata } from "@/lib/content/metadata";
 import { buttonVariants } from "@/components/ui/button";
@@ -57,13 +55,11 @@ export default function BooksPage() {
         paid, where you bought it, and its condition. It’s free and runs in your phone’s browser, so
         there’s nothing to install.
       </p>
-      <FormatStrip className="mt-6" />
       <Link
         href="/login"
         className={cn(buttonVariants({ size: "lg" }), "mt-8 w-full sm:w-auto")}
       >
         Start your library, free
-        <ArrowRight />
       </Link>
 
       <section className={sectionClass}>
@@ -117,7 +113,7 @@ export default function BooksPage() {
         <h2 className={headingClass}>Bring your spreadsheet</h2>
         <p className={bodyClass}>
           Already keep a list? Import it from a CSV or JSON file instead of retyping it, and export
-          whenever you like. Your data stays yours.
+          whenever you like.
         </p>
       </section>
 

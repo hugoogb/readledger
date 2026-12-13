@@ -3,7 +3,6 @@
 import { toggleVolumeRead } from "@/actions/volumes";
 import { toggleWishlist } from "@/actions/wishlist";
 import type { SeriesDefaults, VolumeWithStore } from "@/types";
-import { BookOpen } from "lucide-react";
 import { useCallback, useOptimistic, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { todayInputValue } from "@/utils/date";
@@ -124,9 +123,6 @@ export function VolumeGrid({
   if (volumeSlots.length === 0) {
     return (
       <div className="text-center py-12">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-lg bg-accent/10 mb-3">
-          <BookOpen className="w-7 h-7 text-accent" />
-        </div>
         <p className="text-foreground-muted">No volumes added yet</p>
         <p className="text-foreground-muted/60 text-sm mt-1">
           Update the series to set the total number of volumes

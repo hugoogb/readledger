@@ -39,7 +39,7 @@ export function SpendingOverTime({ data }: SpendingOverTimeProps) {
             <stop offset="95%" stopColor="var(--color-chart-2)" stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" />
+        <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" vertical={false} />
         <XAxis
           dataKey="month"
           tick={AXIS_TICK}

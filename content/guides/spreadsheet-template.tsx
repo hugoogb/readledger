@@ -5,7 +5,6 @@ export const TEMPLATE_PATH = "/manga-collection-template.csv";
 
 export const spreadsheetMeta = {
   slug: "manga-collection-spreadsheet-template",
-  kind: "Guide",
   title: "Free Manga Collection Spreadsheet Template (CSV)",
   heading: "Free manga collection spreadsheet template",
   description:

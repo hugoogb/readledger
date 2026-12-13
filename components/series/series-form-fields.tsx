@@ -123,7 +123,7 @@ export function SeriesFormFields({
       <FormSection columns={isSingle ? 1 : 2}>
         {!isSingle && (
         <FormField
-          label="Total Volumes"
+          label="Total volumes"
           htmlFor="totalVolumes"
           error={errors.totalVolumes?.message}
           required
@@ -142,7 +142,7 @@ export function SeriesFormFields({
         )}
 
         <FormField
-          label="Retail Price"
+          label="Retail price"
           htmlFor="retailPrice"
           error={errors.retailPrice?.message}
           required
@@ -162,7 +162,7 @@ export function SeriesFormFields({
 
       <FormSection columns={isSingle ? 1 : 2}>
         <FormField
-          label="Reading Status"
+          label="Reading status"
           htmlFor="status"
           required
           error={errors.status?.message}
@@ -181,14 +181,14 @@ export function SeriesFormFields({
             <Checkbox
               checked={publishing}
               onChange={(checked) => setValue("publishing", checked)}
-              label="Still Publishing"
+              label="Still publishing"
             />
           </div>
         )}
       </FormSection>
 
       <FormField
-        label="Cover Image URL"
+        label="Cover image URL"
         htmlFor="coverImage"
         error={errors.coverImage?.message}
       >
@@ -210,7 +210,6 @@ export function SeriesFormFields({
           id="description"
           rows={3}
           {...register("description")}
-          placeholder="Brief description..."
           error={!!errors.description}
         />
       </FormField>

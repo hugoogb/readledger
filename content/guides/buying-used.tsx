@@ -3,7 +3,6 @@ import { DataTable } from "@/components/marketing/content-parts";
 
 export const buyingUsedMeta = {
   slug: "buying-used-manga-condition-guide",
-  kind: "Guide",
   title: "Buying Used Manga: Condition Guide and Checklist",
   heading: "Buying used manga: a condition guide and checklist",
   description:

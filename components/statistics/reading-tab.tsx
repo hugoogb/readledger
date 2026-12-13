@@ -111,14 +111,14 @@ export async function ReadingTab({ yearParam }: { yearParam?: string }) {
       </Ledger>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ChartCard title="Books Read">
+        <ChartCard title="Books read">
           <ReadsPerPeriod data={readsData} granularity={isAll ? "year" : "month"} />
           <UndatedNote count={undatedReadCount(volumes)} kind="read" />
         </ChartCard>
-        <ChartCard title="Unread Backlog">
+        <ChartCard title="Unread backlog">
           <BacklogTrend data={backlogTrend(volumes, period, now)} granularity={isAll ? "year" : "month"} />
         </ChartCard>
-        <ChartCard title={isAll ? "Most Read" : `Most Read in ${period}`}>
+        <ChartCard title={isAll ? "Most read" : `Most read in ${period}`}>
           <CoverList
             emptyText="No books read in this period yet."
             items={top.map((s) => ({
@@ -131,7 +131,7 @@ export async function ReadingTab({ yearParam }: { yearParam?: string }) {
           />
         </ChartCard>
         {unread.length > 0 && (
-          <ChartCard title="Oldest Unread">
+          <ChartCard title="Oldest unread">
             <CoverList
               emptyText=""
               items={unread.map((v) => ({

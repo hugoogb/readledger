@@ -6,7 +6,6 @@ import { DisplayNameForm } from "@/components/account/display-name-form";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -30,18 +29,12 @@ export default async function SettingsPage() {
         <ArrowLeft className="size-4" aria-hidden="true" />
         Profile
       </Link>
-      <div className="mb-8">
-        <h1 className="font-serif text-3xl font-medium">Settings</h1>
-        <p className="text-foreground-muted mt-1">
-          Manage your account, publishers and stores
-        </p>
-      </div>
+      <h1 className="mb-8 font-serif text-3xl font-medium">Settings</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl">
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Account</CardTitle>
-            <CardDescription>Your name and how prices are shown</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <DisplayNameForm initialName={user.name} />
@@ -52,9 +45,6 @@ export default async function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle>Publishers</CardTitle>
-            <CardDescription>
-              Manage publishers for your books
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <PublisherList publishers={publishers} />
@@ -64,9 +54,6 @@ export default async function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle>Stores</CardTitle>
-            <CardDescription>
-              Manage stores where you buy volumes
-            </CardDescription>
           </CardHeader>
           <CardContent>
             <StoreList stores={stores} />

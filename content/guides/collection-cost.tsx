@@ -4,7 +4,6 @@ import { formatVolumeCount, getMangaSeries } from "@/lib/content/manga-series";
 
 export const collectionCostMeta = {
   slug: "how-much-does-a-manga-collection-cost",
-  kind: "Guide",
   title: "How Much Does a Manga Collection Cost?",
   heading: "How much does a manga collection cost?",
   description:

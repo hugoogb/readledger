@@ -59,12 +59,9 @@ async function FilteredSeriesList({
         <h3 className="font-serif text-2xl font-medium">
           {statusFilter || formatFilter || searchQuery ? "Nothing found" : "Nothing here yet"}
         </h3>
-        <p className="mt-1 text-foreground-muted">
-          {statusFilter || formatFilter || searchQuery
-            ? "Try adjusting your filters"
-            : "Add your first book or series"}
-        </p>
-        {!(statusFilter || formatFilter || searchQuery) && (
+        {statusFilter || formatFilter || searchQuery ? (
+          <p className="mt-1 text-foreground-muted">Try adjusting your filters</p>
+        ) : (
           <AddBookButton className="mt-5" label="Add your first book" />
         )}
       </div>
@@ -112,12 +109,7 @@ export default async function SeriesPage({ searchParams }: Props) {
   return (
     <div className="mx-auto max-w-[1200px] p-4 lg:p-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="font-serif text-3xl font-medium">Library</h1>
-          <p className="text-foreground-muted mt-1">
-            Everything on your shelves
-          </p>
-        </div>
+        <h1 className="font-serif text-3xl font-medium">Library</h1>
         <AddBookButton className="hidden lg:inline-flex" />
       </div>
 

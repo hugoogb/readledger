@@ -94,7 +94,7 @@ export function ImportModal() {
       ? "Resolve errors to import"
       : preview.rows.length === 0
         ? "Nothing to import"
-        : `Import ${volumeCount} ${volumeCount === 1 ? "Volume" : "Volumes"}`;
+        : `Import ${plural(volumeCount, "book")}`;
 
   return (
     <>
@@ -103,7 +103,7 @@ export function ImportModal() {
         Import
       </Button>
 
-      <Modal isOpen={isOpen} onClose={handleClose} title="Import Collection">
+      <Modal isOpen={isOpen} onClose={handleClose} title="Import collection">
         <div className="space-y-4">
           <div
             role="button"
@@ -120,10 +120,7 @@ export function ImportModal() {
           >
             <FileUp className="w-10 h-10 text-foreground-muted mx-auto mb-3" />
             <p className="font-medium">
-              {fileData ? fileData.format.toUpperCase() + " file loaded" : "Click to upload CSV or JSON"}
-            </p>
-            <p className="text-sm text-foreground-muted mt-1">
-              Accepts .csv and .json files
+              {fileData ? fileData.format.toUpperCase() + " file loaded" : "Choose a CSV or JSON file"}
             </p>
             <input
               ref={fileInputRef}

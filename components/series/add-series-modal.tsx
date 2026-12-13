@@ -398,20 +398,9 @@ export function AddSeriesModal({
                 </div>
               ) : (
                 totalVolumesNum > 0 && (
-                  <div className="p-4 bg-accent/5 border border-accent/20 rounded-md">
-                    <div className="flex items-center gap-3">
-                      <BookOpen className="w-5 h-5 text-accent shrink-0" />
-                      <div>
-                        <div className="font-medium">
-                          {totalVolumesNum} volume entries will be created
-                        </div>
-                        <p className="text-sm text-foreground-muted mt-0.5">
-                          You can then mark which ones you own, have read, or
-                          are missing
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                  <p className="p-4 bg-accent/5 border border-accent/20 rounded-md font-medium">
+                    {totalVolumesNum} volume entries will be created
+                  </p>
                 )
               )}
 
