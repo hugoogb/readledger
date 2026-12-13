@@ -3,7 +3,6 @@ import { DataTable } from "@/components/marketing/content-parts";
 
 export const bestAppsMeta = {
   slug: "best-manga-collection-tracker-apps",
-  kind: "Comparison",
   title: "Best Manga Collection Tracker Apps Compared",
   heading: "The best manga collection tracker apps compared",
   description:

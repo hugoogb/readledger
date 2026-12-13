@@ -61,7 +61,6 @@ export default async function ProfilePage() {
 
         <section className="mt-10">
           <h2 className={sectionTitle}>Your data</h2>
-          <p className="mt-1 text-sm text-foreground-muted">Export or import your collection.</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <ExportButton />
             <ImportModal />

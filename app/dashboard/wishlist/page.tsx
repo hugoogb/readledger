@@ -24,12 +24,7 @@ export default async function WishlistPage() {
 
   return (
     <div className="mx-auto max-w-[1200px] p-4 lg:p-8">
-      <div className="mb-8">
-        <h1 className="font-serif text-3xl font-medium mb-1">Wishlist</h1>
-        <p className="text-foreground-muted">
-          Books you want to add to your collection
-        </p>
-      </div>
+      <h1 className="mb-8 font-serif text-3xl font-medium">Wishlist</h1>
 
       <Ledger className="mb-10 max-w-[40rem]">
         <LedgerRow label="Wishlisted books" value={stats.count} />

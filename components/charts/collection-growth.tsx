@@ -4,7 +4,6 @@ import {
   Bar,
   ComposedChart,
   CartesianGrid,
-  Legend,
   Line,
   ResponsiveContainer,
   Tooltip,
@@ -29,7 +28,7 @@ export function CollectionGrowth({ data }: CollectionGrowthProps) {
   return (
     <ResponsiveContainer width="100%" height={300}>
       <ComposedChart data={data}>
-        <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" />
+        <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" vertical={false} />
         <XAxis
           dataKey="month"
           tick={AXIS_TICK}
@@ -68,9 +67,6 @@ export function CollectionGrowth({ data }: CollectionGrowthProps) {
             plural(Number(value), "book"),
             name === "added" ? "Added" : "Total",
           ]}
-        />
-        <Legend
-          wrapperStyle={{ fontSize: 12, color: "var(--color-foreground-muted)" }}
         />
         <Bar
           yAxisId="left"

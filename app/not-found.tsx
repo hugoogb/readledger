@@ -6,7 +6,6 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-background">
       <PageMessage
-        eyebrow="404"
         title="This page isn't on the shelf"
         body="The page you're looking for doesn't exist or has been moved."
       >

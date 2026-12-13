@@ -65,7 +65,7 @@ export function VolumePicker({
               onClick={onSelectAll}
               className={`h-auto p-0 text-xs font-medium ${t.selectAll}`}
             >
-              Select All
+              Select all
             </Button>
             <span className="text-foreground-muted/30">|</span>
             <Button

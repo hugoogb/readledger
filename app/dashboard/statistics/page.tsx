@@ -29,12 +29,7 @@ export default async function StatisticsPage({ searchParams }: Props) {
 
   return (
     <div className="p-4 lg:p-8">
-      <div className="mb-6">
-        <h1 className="font-serif text-3xl font-medium mb-1">Statistics</h1>
-        <p className="text-foreground-muted">
-          Insights about your collection
-        </p>
-      </div>
+      <h1 className="mb-6 font-serif text-3xl font-medium">Statistics</h1>
 
       <div className="mb-6">
         <ChipNav

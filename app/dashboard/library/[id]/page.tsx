@@ -227,12 +227,7 @@ export default async function SeriesDetailPage({ params }: Props) {
 
       <section>
         <div className="flex items-end justify-between flex-wrap gap-4 mb-5 border-b border-border pb-4">
-          <div>
-            <h2 className="font-serif text-xl font-medium">Volumes</h2>
-            <p className="text-sm text-foreground-muted mt-1">
-              Tap a volume for details, or use the icons to mark it
-            </p>
-          </div>
+          <h2 className="font-serif text-xl font-medium">Volumes</h2>
           <div className="flex items-center flex-wrap gap-3">
             <BulkSetReadModal volumes={series.volumes} />
             <BulkMarkOwnedModal volumes={series.volumes} stores={stores} />

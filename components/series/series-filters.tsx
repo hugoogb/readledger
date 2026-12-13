@@ -16,12 +16,12 @@ const statusFilters = [
 ];
 
 const sortOptions = [
-  { value: "", label: "Recently Updated" },
+  { value: "", label: "Recently updated" },
   { value: "title_asc", label: "Title A-Z" },
   { value: "title_desc", label: "Title Z-A" },
-  { value: "created", label: "Recently Added" },
+  { value: "created", label: "Recently added" },
   { value: "completion", label: "Completion %" },
-  { value: "spent", label: "Total Spent" },
+  { value: "spent", label: "Total spent" },
 ];
 
 type SeriesFiltersProps = {

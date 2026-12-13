@@ -2,7 +2,6 @@ import Link from "next/link";
 
 export const catalogHomeLibraryMeta = {
   slug: "how-to-catalog-your-home-library",
-  kind: "Guide",
   title: "How to Catalog Your Home Library",
   heading: "How to catalog your home library, one shelf at a time",
   description:

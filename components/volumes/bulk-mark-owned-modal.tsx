@@ -127,30 +127,30 @@ export function BulkMarkOwnedModal({
         className="gap-2"
       >
         <Package className="w-4 h-4" />
-        Bulk Mark Owned
+        Bulk mark owned
       </Button>
 
       <Modal
         isOpen={isOpen}
         onClose={() => handleOpenChange(false)}
-        title="Bulk Mark as Owned"
+        title="Bulk mark as owned"
         maxWidth="lg"
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <VolumePicker
-            label="Select Volumes"
+            label="Select volumes"
             volumes={unownedVolumes}
             isSelected={has}
             selectedCount={selectedCount}
             onToggle={toggle}
             onSelectAll={() => selectAll(unownedVolumes.map((v) => v.id))}
             onClear={clear}
-            emptyText="All volumes are already owned!"
+            emptyText="All volumes are already owned."
             tone="accent"
           />
 
           <FormField
-            label="Total Price Paid"
+            label="Total price paid"
             htmlFor="totalPrice"
             error={errors.totalPrice?.message}
             required
@@ -162,7 +162,6 @@ export function BulkMarkOwnedModal({
               step="0.01"
               min="0"
               {...register("totalPrice", { valueAsNumber: true })}
-              placeholder="Enter total amount..."
               icon={<Banknote className="w-4 h-4" />}
               error={!!errors.totalPrice}
             />
@@ -213,7 +212,7 @@ export function BulkMarkOwnedModal({
           </FormSection>
 
           <FormField
-            label="Purchase Date"
+            label="Purchase date"
             htmlFor="purchaseDate"
             error={errors.purchaseDate?.message}
             required
@@ -236,7 +235,6 @@ export function BulkMarkOwnedModal({
               id="notes"
               {...register("notes")}
               rows={2}
-              placeholder="Any notes about this purchase..."
               icon={<StickyNote className="w-4 h-4" />}
               error={!!errors.notes}
             />

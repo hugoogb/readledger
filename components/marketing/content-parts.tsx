@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { SITE_URL } from "@/lib/site";
@@ -96,7 +96,6 @@ export function SignUpCta({ title, body }: { title: string; body: string }) {
       <p className="mt-2 max-w-[40rem] text-foreground-muted">{body}</p>
       <Link href="/login" className={cn(buttonVariants({ size: "lg" }), "mt-5")}>
         Create your free account
-        <ArrowRight />
       </Link>
     </aside>
   );

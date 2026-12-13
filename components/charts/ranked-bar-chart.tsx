@@ -44,7 +44,7 @@ function RankedBarChart({
   return (
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={data.slice(0, 10)} layout="vertical">
-        <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" />
+        <CartesianGrid strokeDasharray="2 4" stroke="var(--color-border)" horizontal={false} />
         <XAxis type="number" tick={AXIS_TICK} tickLine={false} allowDecimals={false} />
         <YAxis type="category" dataKey="name" width={120} tick={AXIS_TICK} tickLine={false} />
         <Tooltip content={<RankedTooltip />} />

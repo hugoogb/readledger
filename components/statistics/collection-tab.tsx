@@ -27,21 +27,21 @@ export async function CollectionTab() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {formats.length > 1 && (
-        <ChartCard title="By Format">
+        <ChartCard title="By format">
           <FormatBreakdown data={formats} />
         </ChartCard>
       )}
-      <ChartCard title="Status Distribution">
+      <ChartCard title="By status">
         <StatusDistribution data={statusDist} />
       </ChartCard>
-      <ChartCard title="Collection Growth">
+      <ChartCard title="Collection growth">
         <CollectionGrowth data={growth} />
         <UndatedNote count={undated} kind="purchase" />
       </ChartCard>
-      <ChartCard title="By Publisher">
+      <ChartCard title="By publisher">
         <PublisherBreakdown data={publishers} />
       </ChartCard>
-      <ChartCard title="Condition Distribution">
+      <ChartCard title="By condition">
         <ConditionDistribution data={conditions} />
       </ChartCard>
     </div>

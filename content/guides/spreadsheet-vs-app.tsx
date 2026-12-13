@@ -3,7 +3,6 @@ import { DataTable } from "@/components/marketing/content-parts";
 
 export const spreadsheetVsAppMeta = {
   slug: "manga-spreadsheet-vs-notion-vs-app",
-  kind: "Comparison",
   title: "Manga Tracking: Spreadsheet vs Notion vs App",
   heading: "Manga tracking: spreadsheet vs Notion vs dedicated app",
   description:

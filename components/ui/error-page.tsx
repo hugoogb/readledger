@@ -15,7 +15,6 @@ type ErrorPageProps = {
 export function ErrorPage({ error, reset, title, message, back }: ErrorPageProps) {
   return (
     <PageMessage
-      eyebrow="Something went wrong"
       title={title}
       body={
         <>

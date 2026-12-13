@@ -1,7 +1,7 @@
 "use client";
 
 import { sendOtp, verifyOtp } from "@/actions/auth";
-import { ArrowLeft, ArrowRight, KeyRound, Mail } from "lucide-react";
+import { KeyRound, Mail } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { trackSignUp } from "@/lib/analytics";
@@ -34,12 +34,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
-        <div className="mb-8">
-          <Link href="/" aria-label="ReadLedger home" className="inline-block">
-            <Logo size={32} className="[&>span:last-child]:text-2xl" />
-          </Link>
-          <p className="mt-3 text-foreground-muted">A ledger for every book on your shelf.</p>
-        </div>
+        <Link href="/" aria-label="ReadLedger home" className="mb-8 inline-block">
+          <Logo size={32} className="[&>span:last-child]:text-2xl" />
+        </Link>
 
         <Card>
           {email === null ? (
@@ -124,7 +121,6 @@ function EmailStep({ onSent }: { onSent: (email: string) => void }) {
             className="w-full h-12 text-base"
           >
             Send code
-            {!isPending && <ArrowRight className="w-5 h-5" />}
           </Button>
         </form>
 
@@ -240,7 +236,6 @@ function CodeStep({
             className="w-full h-12 text-base"
           >
             Sign in
-            {!isPending && <ArrowRight className="w-5 h-5" />}
           </Button>
         </form>
 
@@ -252,7 +247,6 @@ function CodeStep({
             onClick={onChangeEmail}
             className="-ml-3"
           >
-            <ArrowLeft className="w-4 h-4" />
             Different email
           </Button>
           <Button
