@@ -47,7 +47,7 @@ export function CoverList({ items, emptyText }: CoverListProps) {
               <p className="text-sm text-foreground-muted truncate">{item.subtitle}</p>
             </div>
             {item.aside && (
-              <span className="text-sm font-semibold tabular-nums shrink-0">{item.aside}</span>
+              <span className="text-sm font-medium tabular-nums shrink-0">{item.aside}</span>
             )}
           </Link>
         </li>

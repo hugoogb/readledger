@@ -90,7 +90,7 @@ export function VolumePicker({
                   type="button"
                   variant={selected ? t.selected : "outline"}
                   onClick={() => onToggle(volume.id)}
-                  className={`min-w-10 h-10 px-0 rounded-lg text-sm font-semibold ${selected ? t.ring : t.hover}`}
+                  className={`min-w-10 h-10 px-0 rounded-lg text-sm font-medium ${selected ? t.ring : t.hover}`}
                 >
                   {volume.volumeNumber}
                 </Button>

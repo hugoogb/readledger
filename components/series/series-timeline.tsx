@@ -29,7 +29,7 @@ export function SeriesTimeline({ volumes }: SeriesTimelineProps) {
     <dl className="mt-6 grid grid-cols-2 sm:flex sm:flex-wrap gap-x-6 gap-y-3 text-sm">
       {steps.map((s) => (
         <div key={s.label}>
-          <dt className="text-xs text-foreground-muted uppercase font-bold tracking-wider">
+          <dt className="text-xs font-medium text-foreground-muted">
             {s.label}
           </dt>
           <dd className="font-medium mt-0.5">{s.value}</dd>

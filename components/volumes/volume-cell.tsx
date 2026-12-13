@@ -66,7 +66,7 @@ export const VolumeCell = memo(function VolumeCell({
         }}
         className={`
           group relative aspect-2/3 rounded-[3px] overflow-hidden cursor-pointer
-          transition-all duration-200 w-full text-left bg-transparent p-0
+          transition-[box-shadow,border-color] duration-200 w-full text-left bg-transparent p-0
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background
           ${
             isOwned
@@ -97,7 +97,7 @@ export const VolumeCell = memo(function VolumeCell({
             src={volume.coverImage!}
             alt={`Volume ${volume.volumeNumber}`}
             sizes="(max-width: 640px) 33vw, (max-width: 1024px) 11vw, 11vw"
-            className="object-cover group-hover:scale-105 transition-transform"
+            className="object-cover"
             loading="lazy"
           />
         )}
@@ -131,7 +131,7 @@ export const VolumeCell = memo(function VolumeCell({
             <Badge
               size="sm"
               variant={isRead ? "success" : "default"}
-              className="gap-0.5 uppercase font-bold"
+              className="gap-0.5"
             >
               {isRead ? (
                 <>
@@ -151,7 +151,7 @@ export const VolumeCell = memo(function VolumeCell({
             <Badge
               size="sm"
               variant="destructive"
-              className="gap-0.5 uppercase font-bold"
+              className="gap-0.5"
             >
               <Heart className="w-2.5 h-2.5 fill-current" />
               Want

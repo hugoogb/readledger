@@ -165,7 +165,7 @@ export function LibrarySearch({
         >
           <Edit3 className="w-5 h-5 shrink-0 text-accent" />
           <span>
-            <span className="block font-semibold">Add manually</span>
+            <span className="block font-medium">Add manually</span>
             <span className="block text-sm font-normal text-foreground-muted">
               Can&apos;t find it? Type in the details yourself
             </span>
@@ -231,7 +231,7 @@ function SearchSection<T>({
   return (
     <section aria-label={title} className="space-y-2">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">
+        <h3 className="text-sm font-medium">
           {title}{" "}
           <span className="font-normal text-foreground-muted">
             · from{" "}

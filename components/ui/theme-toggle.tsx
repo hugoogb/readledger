@@ -20,7 +20,7 @@ export function ThemeToggle() {
           key={value}
           onClick={() => setTheme(value)}
           aria-pressed={theme === value}
-          className={`p-2.5 rounded-[5px] transition-colors cursor-pointer ${
+          className={`p-2.5 rounded-sm transition-colors cursor-pointer ${
             theme === value
               ? "bg-background-tertiary text-foreground"
               : "text-foreground-muted hover:text-foreground"

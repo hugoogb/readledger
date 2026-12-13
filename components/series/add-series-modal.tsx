@@ -325,7 +325,7 @@ export function AddSeriesModal({
                           type="button"
                           onClick={() => chooseKind(k)}
                           aria-pressed={kind === k}
-                          className={`min-h-11 rounded-lg text-sm font-semibold transition-colors ${
+                          className={`min-h-11 rounded-lg text-sm font-medium transition-colors ${
                             kind === k
                               ? "bg-background text-foreground shadow-sm"
                               : "text-foreground-muted hover:text-foreground"
