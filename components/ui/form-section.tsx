@@ -15,7 +15,7 @@ export function FormSection({
     <div>
       {(title || description) && (
         <div className="mb-3">
-          {title && <h3 className="text-sm font-semibold">{title}</h3>}
+          {title && <h3 className="text-sm font-medium">{title}</h3>}
           {description && (
             <p className="text-xs text-foreground-muted mt-0.5">
               {description}

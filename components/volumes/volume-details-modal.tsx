@@ -214,7 +214,7 @@ export function VolumeDetailsModal({
                 className="object-cover"
               />
             ) : (
-              <span className="text-xl font-bold text-accent">
+              <span className="figure text-xl text-accent">
                 {volume.volumeNumber}
               </span>
             )}
@@ -222,7 +222,7 @@ export function VolumeDetailsModal({
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="text-lg font-semibold text-foreground">
+              <h3 className="text-lg font-medium text-foreground">
                 {name}
               </h3>
               <div className="mt-1">

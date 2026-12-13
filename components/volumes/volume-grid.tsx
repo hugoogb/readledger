@@ -29,12 +29,12 @@ function EmptyVolumeCell({ volumeNumber }: { volumeNumber: number }) {
     <div
       className="
         aspect-3/4 rounded-md
-        border-2 border-dashed border-border/40
+        border border-dashed border-border
         bg-background-secondary/20
         flex items-center justify-center
       "
     >
-      <span className="text-xl font-bold text-foreground-muted/20">
+      <span className="figure text-xl text-foreground-muted/40">
         {volumeNumber}
       </span>
     </div>

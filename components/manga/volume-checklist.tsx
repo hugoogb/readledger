@@ -120,8 +120,8 @@ export function VolumeChecklist({
         className="mt-3 h-1.5 overflow-hidden rounded-full bg-border"
       >
         <div
-          className="h-full rounded-full bg-accent transition-all"
-          style={{ width: `${(owned.size / volumes) * 100}%` }}
+          className="h-full origin-left rounded-full bg-accent transition-transform duration-300 ease-out"
+          style={{ transform: `scaleX(${owned.size / volumes})` }}
         />
       </div>
 

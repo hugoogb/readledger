@@ -169,7 +169,7 @@ export function BulkMarkOwnedModal({
               <div className="mt-2 flex items-center gap-2 text-sm">
                 <span className="text-foreground-muted">
                   ={" "}
-                  <span className="font-semibold text-accent">
+                  <span className="font-medium text-accent">
                     {formatCurrency(pricePerVolume)}
                   </span>{" "}
                   per volume

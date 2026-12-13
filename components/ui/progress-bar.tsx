@@ -59,8 +59,8 @@ export function ProgressBar({
         aria-label={ariaLabel || label || "Progress"}
       >
         <div
-          className={`progress-bar ${sizes[size]} rounded-full ${variants[variant]}`}
-          style={{ width: `${percentage}%` }}
+          className={`progress-bar ${sizes[size]} w-full origin-left rounded-full ${variants[variant]}`}
+          style={{ transform: `scaleX(${percentage / 100})` }}
         />
       </div>
     </div>

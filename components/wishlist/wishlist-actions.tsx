@@ -55,14 +55,14 @@ export function WishlistActions({ volume, chipLabel, name }: WishlistActionsProp
       onClick={handleRemove}
       disabled={isPending}
       aria-label={`Remove ${name} from wishlist`}
-      className={`group relative flex min-h-11 items-center gap-2 px-3 py-2 rounded-lg bg-background-secondary border border-border hover:border-error/50 hover:bg-error/5 transition-all duration-200 cursor-pointer disabled:cursor-default ${
+      className={`group relative flex min-h-11 items-center gap-2 px-3 py-2 rounded-lg bg-background-secondary border border-border hover:border-error/50 hover:bg-error/5 transition-[background-color,border-color,opacity,transform] duration-200 cursor-pointer disabled:cursor-default ${
         removing ? "opacity-0 scale-90 pointer-events-none" : "opacity-100"
       }`}
     >
       {isPending ? (
         <Loader2 className="w-3.5 h-3.5 animate-spin text-foreground-muted" />
       ) : (
-        <Heart className="w-3.5 h-3.5 text-error fill-error group-hover:scale-110 transition-transform" />
+        <Heart className="w-3.5 h-3.5 text-error fill-error" />
       )}
       <span className="text-sm font-medium">{chipLabel}</span>
     </button>

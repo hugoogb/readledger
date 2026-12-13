@@ -1,14 +1,13 @@
 import { getReadingGoals, getReadingVolumes } from "@/actions/reading";
 import { getRecentSeries, getSeriesStats } from "@/actions/series";
 import { CoverShelf } from "@/components/books/cover-shelf";
-import { Greeting } from "@/components/dashboard/greeting";
+import { TodayHeading } from "@/components/dashboard/today-heading";
 import { AddBookButton } from "@/components/series/add-book-provider";
 import { Ledger, LedgerRow, LedgerTotal } from "@/components/ui/ledger";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { LedgerSkeleton, Skeleton } from "@/components/ui/skeletons";
 import { ShelvesSkeleton } from "@/components/dashboard/dashboard-skeleton";
-import { getCurrentUser } from "@/lib/auth";
 import { getFormatCurrency } from "@/lib/currency";
 import { isStandalone } from "@/lib/format";
 import { goalProgress, readCount, recentlyRead, type GoalProgress } from "@/lib/reading-stats";
@@ -214,13 +213,11 @@ function ProgressLine({
   );
 }
 
-export default async function DashboardPage() {
-  const user = await getCurrentUser();
-
+export default function DashboardPage() {
   return (
     <div className="p-4 lg:p-8">
       <div className="mx-auto max-w-[1200px]">
-        <Greeting name={user?.name ?? null} />
+        <TodayHeading />
 
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-10">
           <div className="lg:col-start-1 lg:row-start-1">
