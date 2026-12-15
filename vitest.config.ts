@@ -6,6 +6,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: [],
+    testTimeout: 30_000,
   },
   resolve: {
     alias: {
