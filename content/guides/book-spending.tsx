@@ -8,7 +8,7 @@ export const bookSpendingMeta = {
   description:
     "Work out what your reading really costs: how to total a year of book purchases, the costs people forget, and simple ways to spend less without reading less.",
   published: "2026-11-19",
-  updated: "2026-11-19",
+  updated: "2026-12-15",
 };
 
 const BOOKS_PER_YEAR = 24;
@@ -60,6 +60,12 @@ export function BookSpendingGuide() {
       <p>
         Buying half your books used saves about a fifth of the yearly total here, without reading a single
         book less.
+      </p>
+      <p>
+        For real numbers, ReadLedger’s developer has logged 81 books. Five were gifts, and the other 76 cost
+        €409.30, against €652.50 at retail price. Only 43 of the 81 have been read so far. See{" "}
+        <Link href="/guides/how-much-does-a-manga-collection-cost">the breakdown of the 80 manga volumes</Link>{" "}
+        among them.
       </p>
 
       <h2>Costs that are easy to overlook</h2>

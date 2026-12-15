@@ -7,9 +7,9 @@ export const collectionCostMeta = {
   title: "How Much Does a Manga Collection Cost?",
   heading: "How much does a manga collection cost?",
   description:
-    "How to work out what a manga series will cost to complete, with worked examples for long and short series, and practical ways to spend less on your collection.",
+    "How to work out what a manga series will cost to complete, with a real 80-volume example, costs for long and short series, and ways to spend less on your collection.",
   published: "2026-11-04",
-  updated: "2026-11-04",
+  updated: "2026-12-15",
 };
 
 const EXAMPLE_PRICE = 10;
@@ -53,6 +53,26 @@ export function CollectionCostGuide() {
       <p>
         A “+” means the series may have more volumes. Each <Link href="/manga">volume checklist</Link> has a
         calculator: enter your average price and tick what you own to see the cost of what’s left.
+      </p>
+
+      <h2>A real example: 80 volumes of One Piece</h2>
+      <p>
+        These are the numbers of ReadLedger’s developer, from their own account in December 2026. Of the 80
+        volumes, 75 were bought in Spain and five were gifts. The retail price is €8.50 each. The table covers
+        only the 75 bought volumes, because a gift isn’t a saving.
+      </p>
+      <DataTable
+        head={["75 bought volumes", "Total", "Per volume"]}
+        rows={[
+          ["At retail price", "€637.50", "€8.50"],
+          ["Actually paid", "€394.30", "€5.26"],
+          ["Saved", "€243.20", "€3.24"],
+        ]}
+      />
+      <p>
+        That’s 38% less than retail. Most were bought second-hand in Like New condition. If you were given
+        some of your volumes, leave them out of your average too. Counting the gifts would lower this one to
+        €4.93, which is less than the next volume is likely to cost.
       </p>
 
       <h2>Work out your own average</h2>

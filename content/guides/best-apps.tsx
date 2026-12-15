@@ -6,9 +6,9 @@ export const bestAppsMeta = {
   title: "Best Manga Collection Tracker Apps Compared",
   heading: "The best manga collection tracker apps compared",
   description:
-    "Comparing manga collection trackers: ReadLedger, Libib, CLZ Comics, Manga Inventory, and more. Pricing, platforms, barcode scanning, and who each one suits best.",
+    "Manga collection trackers compared: ReadLedger, Manga Vault, Tankobon, Libib, CLZ Comics, and more. Free limits, prices, platforms, and barcode scanning.",
   published: "2026-11-04",
-  updated: "2026-11-19",
+  updated: "2026-12-15",
 };
 
 const external = { rel: "noopener nofollow" };
@@ -18,19 +18,26 @@ export function BestAppsGuide() {
     <>
       <p>
         The right tracker depends mostly on what phone you use, whether you want barcode scanning, and
-        how much you care about spending stats. Here’s how the main options compare.
+        how much you care about spending stats. Check the free limit first: Manga Vault is free up to 50
+        volumes, which one long series can pass alone, and Tankobon is free up to 10 series.
+      </p>
+      <p>
+        <strong>In short:</strong> choose ReadLedger for free spending stats in any browser, Manga Vault for
+        a phone app made for manga, Tankobon for an iPhone app with no account, and Libib for a mixed library.
       </p>
       <p>
         <strong>Disclosure:</strong> we make ReadLedger, so we’re not neutral. We’ve listed what it
         lacks, and linked each app’s source so you can check for yourself. Details were checked in
-        November 2026; apps change, so confirm pricing before you pay.
+        December 2026; apps change, so confirm pricing before you pay.
       </p>
 
       <DataTable
         head={["App", "Platforms", "Price", "Barcode scanning", "Best for"]}
         rows={[
           ["ReadLedger", "Any browser, phone or desktop", "Free", "Yes, ISBN barcodes with the phone camera", "Spending and reading stats on any device"],
-          ["Libib", "Web, iOS, Android", "Free up to 5,000 items; Pro $9/month", "Yes", "Mixed libraries with books and more"],
+          ["Manga Vault", "iPhone, Android", "Free up to 50 volumes; Pro $4.99/month or $49.99/year", "Yes", "Scanning manga in a shop"],
+          ["Tankobon", "iPhone", "Free up to 10 series, with ads; Pro $2.99/month, $19.99/year, or $49.99 once", "Not in its listing", "iPhone users who want no account"],
+          ["Libib", "Web, iOS, Android", "Free up to 5,000 items; Pro $9/month or $99/year", "Yes", "Mixed libraries with books and more"],
           ["CLZ Comics", "iOS, Android", "$1.99/month or $19.99/year after a 7-day trial", "Yes", "Mixed comic and manga collections"],
           ["Manga Inventory", "Android", "Free, with in-app purchases", "Not confirmed", "Android users who want no account"],
           ["Spreadsheet", "Any", "Free", "No", "Full control"],
@@ -53,6 +60,28 @@ export function BestAppsGuide() {
         Western comics, look at the options below.
       </p>
 
+      <h2>Manga Vault</h2>
+      <p>
+        <a href="https://mangavault.app" {...external}>
+          Manga Vault
+        </a>{" "}
+        is a phone app for physical manga, on iPhone and Android. You scan a volume’s barcode and it tells you
+        if you already own it. It shows the gaps in each series, and covers editions in several languages. The
+        free plan stops at 50 volumes and includes cloud sync and a JSON export. Unlimited volumes,
+        collection value, spreadsheet import, and CSV export need Pro, at $4.99 a month or $49.99 a year.
+      </p>
+
+      <h2>Tankobon</h2>
+      <p>
+        <a href="https://apps.apple.com/us/app/manga-collection-tankobon/id6808263870" {...external}>
+          Tankobon
+        </a>{" "}
+        is an iPhone app that keeps your collection on your device, with no account. It handles omnibus
+        editions and box sets well: a 3-in-1 fills the three volumes it contains. It also imports CSV and
+        Excel files. The free version shows ads and stops at 10 series, with no limit on volumes. Spending
+        stats, iCloud sync, and CSV export need Pro, at $2.99 a month, $19.99 a year, or $49.99 once.
+      </p>
+
       <h2>Libib</h2>
       <p>
         <a href="https://www.libib.com/pricing" {...external}>
@@ -69,9 +98,12 @@ export function BestAppsGuide() {
         <a href="https://clz.com/comics/mobile/manual/1/en/topic/subscribing" {...external}>
           CLZ Comics
         </a>{" "}
-        is a long-running comic database app with a built-in barcode scanner. According to its manual, it
-        costs $1.99 a month or $19.99 a year after a 7-day trial, and prices vary by region. It suits
-        people whose collections lean toward Western comics. We couldn’t confirm how well it covers manga,
+        is a long-running comic database app that recognizes a comic from its cover or its barcode. Its{" "}
+        <a href="https://apps.apple.com/us/app/clz-comics-collection-database/id320501548" {...external}>
+          App Store listing
+        </a>{" "}
+        gives a price of $1.99 a month or $19.99 a year after a 7-day trial, and prices vary by region. It suits people whose
+        collections lean toward Western comics. We couldn’t confirm how well it covers manga,
         so use the trial to look up your own series.
       </p>
 
@@ -97,7 +129,15 @@ export function BestAppsGuide() {
       <h2>How to choose</h2>
       <ul>
         <li>
-          <strong>You want to scan barcodes:</strong> Libib or CLZ Comics, or ReadLedger for books with an ISBN.
+          <strong>You want to scan barcodes:</strong> Manga Vault for manga, Libib or CLZ Comics for mixed
+          collections, or ReadLedger for books with an ISBN.
+        </li>
+        <li>
+          <strong>You own more than 50 volumes and don’t want to pay:</strong> ReadLedger or Libib, or Tankobon if
+          they belong to 10 series or fewer.
+        </li>
+        <li>
+          <strong>You’re on iPhone and don’t want an account:</strong> Tankobon.
         </li>
         <li>
           <strong>You collect more than manga:</strong> Libib, or ReadLedger if you want spending stats too.
